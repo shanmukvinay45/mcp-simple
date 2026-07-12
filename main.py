@@ -4,9 +4,8 @@ import os
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 
-from agents.account_agent import init_account_agent
-from agents.billing_agent import init_billing_agent
-from agents.orders_agent import init_orders_agent
+from agents.github_agent import init_github_agent
+from agents.search_agent import init_search_agent
 from agents.supervisor import init_supervisor
 from graph import build_graph
 
@@ -22,15 +21,17 @@ async def main():
     init_supervisor(llm)
 
     await asyncio.gather(
-        init_orders_agent(llm),
-        init_billing_agent(llm),
-        init_account_agent(llm),
+        init_github_agent(llm),
+        init_search_agent(llm),
     )
 
     graph = build_graph()
 
     state = {
-        "question": "Where is order 8821 and what is the payment status for customer 42?",
+        "question": (
+            "Search the web for how LangGraph parallel nodes work and "
+            "list my open GitHub issues in shanmuk/mcp-simple"
+        ),
         "agents": [],
         "results": [],
         "answer": "",
